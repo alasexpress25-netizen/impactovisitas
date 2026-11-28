@@ -101,3 +101,12 @@ Código del sitio y del panel, funciones del servidor, seguridad, pagos dentro d
 - Campos: fecha_visita, negocio, rubro, contacto, telefono, direccion, instagram, canal (visita/whatsapp/llamada), hablo_con_dueno, estado (pendiente/contactado/interesado/negociando/cerrado/rechazado), que_dijo, objecion, plan_ofrecido, proximo_paso, fecha_seguimiento, notas. [BD]
 - Se carga desde un `index.html` aparte (repositorio separado, con login). Al empezar un chat: consultar esta tabla antes de aconsejar sobre prospectos. [DUEÑO]
 - Rubros y negocios sugeridos para la primera ronda (criterio del asesor, a validar en terreno): Home Construction, Academia Pulso, The Box Barbearia (vecino), 101 Ferragens, WJ Ferragens; luego Israel Cortes, uLip, Auto Mecânica, Corrêa Auto Center. [?]
+
+## 12. Panel de visitas: estructura (28/11/2026) [DUEÑO]
+- Repo público `impactovisitas` en GitHub Pages (alasexpress25-netizen.github.io/impactovisitas). Login con el usuario admin de Supabase Auth (`impacto3d@alastecno.com`).
+- Menú lateral con 3 secciones:
+  1. **Inicio:** seguimientos pendientes o atrasados + filtros por estado (todos, pendiente, contactado, interesado, negociando, cerrado, rechazado) y listado.
+  2. **Clientes:** listado completo con buscador y botones Editar y Eliminar; botón "+ Nuevo" abre el formulario en un popup.
+  3. **Datos para Claude:** resumen en Markdown (seguimientos + detalle de cada negocio) con botones Copiar y Descargar .md.
+- Para que el asesor no tenga que consultar Supabase: pegar o adjuntar el .md de "Datos para Claude" en un chat nuevo, junto con este archivo.
+- Registro de prueba "Prueba, puedes borrarlo" cargado el 28/11; se borra desde la sección Clientes.
