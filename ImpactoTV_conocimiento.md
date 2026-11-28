@@ -84,7 +84,7 @@ Cifras anteriores (350/550/900 y 150/300) no coinciden con la base.
 
 ## 9. Riesgos antes de vender
 1. Básico (R$200) con todo el Padrão (R$300) es un **gancho intencional** para captar clientes [DUEÑO]. [?] Definir qué pagan después de enero/27 quienes entren con la promoción.
-2. El sitio dice "telas LED" y "milhares de pessoas": [?] confirmar y poder demostrarlo.
+2. ~~El sitio decía "telas LED", "milhares de pessoas", "24h", "4 cidades", "87% recall"~~: corregido en impactotv.alastecno.com el 28/11 (ver sección 14). [?] Falta revisar publicidade.alastecno.com: dice "telas LED", "milhares de pessoas" y "Cancele quando quiser" (contradice la permanencia de 3 meses).
 
 ## 10. Pendiente de preguntar
 - IbiraFarma: plan, precio y fecha de inicio; recibir sus videos.
@@ -117,3 +117,13 @@ Código del sitio y del panel, funciones del servidor, seguridad, pagos dentro d
 - El panel tiene botón **WhatsApp** en Inicio y Clientes (solo celulares; los fijos muestran **Llamar**). Abre WhatsApp con el mensaje listo y el dueño toca Enviar; no envía solo. [DUEÑO]
 - Plantillas en portugués: primer contacto (oferta R$ 300 por R$ 200 hasta enero, 3 meses), seguimiento y pedir material a un cliente cerrado. El mensaje se puede editar antes de abrir. Al abrir, marca el prospecto como contactado por WhatsApp si estaba pendiente.
 - En el popup de cada negocio hay un botón **Enviar mi contacto por WhatsApp**: durante la visita, el dueño le dice al prospecto "te envío un mensaje para que tengas mi contacto", así el prospecto lo guarda y él ya tiene el número en la base. Usa la plantilla "Guardar mi contacto", que incluye el número +55 48 99198-1937 escrito en el texto y funciona con el celular escrito en el formulario, aunque el negocio aún no esté guardado. No marca el negocio como contactado. [DUEÑO]
+
+## 14. Embudo de mensajes y sitio impactotv.alastecno.com (28/11/2026)
+- Embudo: **mensaje de WhatsApp → impactotv.alastecno.com** (conocer el concepto, sin precios) → **publicidade.alastecno.com** (solo fondo del embudo: planos y contrato). [DUEÑO]
+- Primer mensaje (plantilla "Primer contacto" del panel): pregunta de dolor (anuncio en Instagram que poca gente del barrio ve), problema (el feed pasa rápido), solución (TV en el restaurante de la Arena Gatense, video hecho por el dueño) y un único CTA: abrir el sitio. **Sin precios.** [DUEÑO]
+- Ya no dice que es argentino: por WhatsApp hay traducción, eso lo dice en persona. [DUEÑO]
+- Nueva plantilla **"Proposta com valor"** (después del interés): Padrão R$ 300, hasta enero R$ 200, video 15-30 s producido por él, aprobación previa, comprobante online, mínimo 3 meses. Más "Seguimiento", "Pedir material" y "Guardar mi contacto".
+- Sitio corregido (se entrega `index.html` nuevo para el repo `impactotv`): se quitó "24 horas", "telas LED 32"", "4 cidades / Garopaba, Tubarão, Laguna" como red activa, "87% recall", "3x exposición", "zero falhas", "watchdog 24/7", "postos de gasolina", "vagas limitadas" y "mais inovadora do litoral". Ahora dice: 1 tela activa en Arroio, lun-vie 18h-00h, ~14 veces por hora por anuncio (hoy), video incluido con aprobación previa, "anunciante fundador". Las fotos de barbería y café quedaron rotuladas como ilustración. [DUEÑO]
+- El mapa deja Imbituba encendida y las otras ciudades en gris ("regiones que pretendemos atender"). [?] Confirmar si esa expansión es real o quitarlas.
+- "Nossa Rede Atual" ahora lista solo pantallas con `activa = true` desde Supabase. Se agregó WhatsApp (48) 99198-1937 en Contacto.
+- Pendiente: corregir publicidade.alastecno.com (no está en el zip); formulario-clientes.html tiene una meta description con "rede de telas… litoral".

@@ -134,7 +134,7 @@ dialog::backdrop{background:#0008}
 <dialog id="dwa">
   <b id="watitle">WhatsApp</b>
   <label>Mensaje base</label>
-  <select id="watpl"><option value="primer">Primer contacto</option><option value="seg">Seguimiento</option><option value="mat">Pedir material (cliente cerrado)</option>
+  <select id="watpl"><option value="primer">Primer contacto</option><option value="seg">Seguimiento</option><option value="oferta">Proposta com valor (depois do interesse)</option><option value="mat">Pedir material (cliente cerrado)</option>
     <option value="contacto">Guardar mi contacto (en la visita)</option></select>
   <label>Mensaje (editable)</label><textarea id="watext" style="min-height:230px"></textarea>
   <div class="chk"><input id="wamark" type="checkbox" checked><span>Marcar como contactado (si estaba pendiente)</span></div>
@@ -239,7 +239,8 @@ function waBtn(r){
 }
 const hi = r => 'Oi' + (r.contacto ? ', '+r.contacto.split(' ')[0] : '') + ', tudo bem?';
 const TPL = {
-  primer: r => hi(r)+' Sou o Federico, da Impacto TV. Temos uma tela de publicidade no restaurante da Arena Gatense, em Arroio, ligada de segunda a sexta, das 18h à meia-noite.\n\nAté janeiro, o plano de R$ 300 está por R$ 200 por mês, com contrato mínimo de 3 meses.\n\nPosso te mostrar como ficaria o anúncio do '+r.negocio+'? Sou argentino, então desculpa qualquer errinho no português 😊',
+  primer: r => hi(r)+' Aqui é o Federico, da Impacto TV 😊\n\nUma pergunta: você já investiu em anúncio no Instagram e sentiu que pouca gente do bairro viu? Acontece muito. O pessoal rola o dedo e passa direto.\n\nEu montei algo diferente aqui em Arroio: uma TV dentro do restaurante da Arena Gatense, onde jogadores e famílias passam à noite. O anúncio do '+r.negocio+' roda ali, em vídeo, para quem já está no bairro. Ninguém rola o dedo pra pular. E o vídeo, eu mesmo faço.\n\nDá uma olhada como funciona: impactotv.alastecno.com\n\nSe fizer sentido, me chama aqui.',
+  oferta: r => hi(r)+' Que bom que você curtiu! Funciona assim:\n\n• Plano Padrão: R$ 300/mês, e até janeiro está por R$ 200/mês\n• Anúncio em vídeo de 15 a 30 segundos, que eu produzo com o seu material\n• Você aprova antes de ir para a tela e recebe o comprovante online\n• Contrato mínimo de 3 meses\n\nPosso te mandar um exemplo de como ficaria o anúncio do '+r.negocio+'?',
   seg: r => hi(r)+' Aqui é o Federico, da Impacto TV. Passando para saber se você conseguiu pensar na proposta de anunciar na tela da Arena Gatense.\n\nSe quiser, te mando um exemplo de como ficaria o anúncio do '+r.negocio+'. Qualquer dúvida, é só falar!',
   contacto: r => hi(r)+' Aqui é o Federico, da Impacto TV. Foi um prazer conversar com você!\n\nSalva meu contato por aqui, assim fica fácil a gente se falar: +55 48 99198-1937.\n\nQualquer dúvida sobre a tela de publicidade na Arena Gatense, é só me chamar. 😊',
   mat: r => hi(r)+' Para criar o anúncio do '+r.negocio+', pode me mandar:\n\n• Os vídeos e fotos que quiser usar\n• O logo\n• A principal promoção ou serviço que quer destacar\n• Endereço, WhatsApp e horário que devem aparecer\n\nAssim que receber, preparo o vídeo e te mando para aprovar antes de ir para a tela. 😊'
