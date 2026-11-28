@@ -89,7 +89,7 @@ dialog::backdrop{background:#0008}
 
   <main>
     <section id="v-home">
-      <div class="card"><b>Seguimientos pendientes</b><div id="seg"></div></div>
+      <div class="card"><b id="segT">Por contactar</b><div id="seg"></div></div>
       <div class="card"><div id="chips" class="chips"></div><div id="hlist"></div></div>
     </section>
 
@@ -222,10 +222,12 @@ function renderChips(){
 function renderSeg(){
   const el = $('seg'); el.textContent = '';
   const h = hoy();
-  const l = rows.filter(r => r.fecha_seguimiento && r.fecha_seguimiento <= h && !['cerrado','rechazado'].includes(r.estado))
-                .sort((a,b) => a.fecha_seguimiento.localeCompare(b.fecha_seguimiento));
-  if (!l.length){ el.textContent = 'Nada para hoy ni atrasado.'; return; }
-  l.forEach(r => { const d = item(r,'wa'); if (r.fecha_seguimiento < h) d.querySelector('small').classList.add('late'); el.appendChild(d); });
+  // Solo los que faltan por contactar (estado pendiente). Primero los que tienen fecha de seguimiento (atrasados arriba).
+  const l = rows.filter(r => r.estado === 'pendiente')
+                .sort((a,b) => (a.fecha_seguimiento||'9999').localeCompare(b.fecha_seguimiento||'9999'));
+  $('segT').textContent = 'Por contactar ('+l.length+')';
+  if (!l.length){ el.textContent = 'No hay pendientes por contactar.'; return; }
+  l.forEach(r => { const d = item(r,'wa'); if (r.fecha_seguimiento && r.fecha_seguimiento < h) d.querySelector('small').classList.add('late'); el.appendChild(d); });
 }
 function renderClientes(){
   const q = $('q').value.trim().toLowerCase();
