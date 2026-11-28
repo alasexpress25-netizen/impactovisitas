@@ -109,4 +109,11 @@ Código del sitio y del panel, funciones del servidor, seguridad, pagos dentro d
   2. **Clientes:** listado completo con buscador y botones Editar y Eliminar; botón "+ Nuevo" abre el formulario en un popup.
   3. **Datos para Claude:** resumen en Markdown (seguimientos + detalle de cada negocio) con botones Copiar y Descargar .md.
 - Para que el asesor no tenga que consultar Supabase: pegar o adjuntar el .md de "Datos para Claude" en un chat nuevo, junto con este archivo.
-- Registro de prueba "Prueba, puedes borrarlo" cargado el 28/11; se borra desde la sección Clientes.
+- El registro de prueba ya fue borrado por el dueño (28/11).
+
+## 13. Prospectos cargados y WhatsApp (28/11/2026)
+- Se cargaron 9 prospectos de Arroio en `visitas_prospectos`, estado pendiente (datos de Google Maps, sin verificar): Home Construction, Academia Pulso, The Box Barbearia (vecino), 101 Ferragens, WJ Ferragens, Barbearia Israel Cortes, uLip Barber Club, Corrêa Auto Center, Br Auto Parts. [BD]
+- Excluidos a propósito: Auto Mecânica Primos (ya es cliente) y los de Campo Duna (foco en Arroio). [DUEÑO]
+- El panel tiene botón **WhatsApp** en Inicio y Clientes (solo celulares; los fijos muestran **Llamar**). Abre WhatsApp con el mensaje listo y el dueño toca Enviar; no envía solo. [DUEÑO]
+- Plantillas en portugués: primer contacto (oferta R$ 300 por R$ 200 hasta enero, 3 meses), seguimiento y pedir material a un cliente cerrado. El mensaje se puede editar antes de abrir. Al abrir, marca el prospecto como contactado por WhatsApp si estaba pendiente.
+- En el popup de cada negocio hay un botón **Enviar mi contacto por WhatsApp**: durante la visita, el dueño le dice al prospecto "te envío un mensaje para que tengas mi contacto", así el prospecto lo guarda y él ya tiene el número en la base. Usa la plantilla "Guardar mi contacto", que incluye el número +55 48 99198-1937 escrito en el texto y funciona con el celular escrito en el formulario, aunque el negocio aún no esté guardado. No marca el negocio como contactado. [DUEÑO]
