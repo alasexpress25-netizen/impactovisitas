@@ -1,0 +1,103 @@
+# ImpactoTV: base de conocimiento para la asesoría
+
+**Corte de datos:** 28/11/2026, tarde.
+**Fuentes:** Supabase (proyecto `sdfwredxmyawvolxuifp`, solo lectura), publicidade.alastecno.com y conversaciones con el dueño.
+**Etiquetas:** [BD] base de datos · [WEB] sitio · [DUEÑO] dicho por el dueño · [CALC] cálculo · [?] por confirmar
+
+## Cómo usar este archivo
+- Adjuntarlo al empezar un chat nuevo.
+- Antes de afirmar precios, clientes u horarios, volver a consultar la base: cambian.
+
+## 1. Negocio
+- Publicidad DOOH en Imbituba; pantalla activa en Arroio. [BD][WEB]
+- Meta: al menos 10 clientes. [DUEÑO]
+- Foco actual: terminar Arroio antes de vender en Campo Duna. Sin segunda pantalla en Arroio. [DUEÑO]
+- Prospectos: negocios locales con dueño presente, unos 5 km desde la entrada de Arroio. Sin gasolineras. [DUEÑO]
+- Rol pedido: asesor comercial del dueño. [DUEÑO]
+
+## 2. Planes vigentes [BD]
+| Plan | R$/mes | Descripción resumida |
+|---|---|---|
+| Básico | 200 | "Tudo do Padrão", promoción hasta enero/27 |
+| Padrão | 300 | Spot 15-30 s, hasta 2 pantallas, arte animada, rotación diaria, comprobante online |
+| Premium | 450 | Hasta 4 pantallas, "visto 4 veces más", mensajes, exclusividad de rubro, 1 video por trimestre, informe mensual, cupos limitados |
+
+Cifras anteriores (350/550/900 y 150/300) no coinciden con la base.
+
+## 3. Contrato de anunciantes (v1-2026-11) [BD]
+- Permanencia mínima: 3 meses. Multa: mensualidad por los meses que falten.
+- Cobro por Mercado Pago, vence el día 5.
+- Después de la permanencia: cancelación con 5 días de aviso.
+- Suspensión posible tras 5 días sin pago.
+
+## 4. Cesión de espacio para pantalla (pantalla-v3) [BD]
+- El local cede espacio y recibe Premium gratis y arte.
+- Mínimo 12 meses, renovación automática, aviso de 3 meses para no renovar.
+- Solicitudes registradas: 0.
+
+## 5. Clientes
+- **Farmácia IbiraFarma:** primer cliente, cerrado esta semana. Contenido aún sin crear: la dueña enviará los videos; por eso no está en la base ni en la pantalla. [DUEÑO]
+  - Plan Básico (R$ 200) con descuento de primer cliente: diciembre a R$ 150. Contrato de 3 meses. [DUEÑO]
+  - El dueño creará una suscripción única para clientes especiales. [DUEÑO]
+  - Pedido de material ya enviado; en espera. Se atrasó porque abre un local nuevo en la praia de Ibiraqueira. [DUEÑO]
+  - [?] Valor de los meses 2 y 3.
+- **Dueños de la Arena (videos Arena Gatense y Los Primos):** primeros en confiar. Publicidad prometida y entregada, con 50 segundos permitidos. No es un error de duración. [DUEÑO]
+- Las 3 suscripciones de prueba se **borraron el 28/11** a pedido del dueño, junto con sus 3 eventos y 3 aceptaciones de contrato (borrado en cascada). [BD]
+- Suscripciones reales: a partir de diciembre de 2026. [DUEÑO]
+- Las fichas en `clientes` y los leads de prueba no se tocaron. [BD]
+
+## Prospección
+- Los Primos ya está con nosotros: no visitar. [DUEÑO]
+- El dueño vive al lado de The Box Barbearia: contacto prioritario. [DUEÑO]
+
+## Idioma
+- El dueño es argentino, casado con una brasileña. Entiende portugués, pero le cuesta hablarlo: con los nervios le sale el español. [DUEÑO]
+- Está haciendo un curso de portugués del Estado. [DUEÑO]
+- Cómo ayudar: frases cortas en portugués con pronunciación aproximada, práctica por rol, video de la pantalla y detalles por WhatsApp.
+
+## 6. Pantalla (restaurante de la Arena Gatense)
+- Enciende sola a las 18:00 y apaga a las 00:00, lunes a viernes. Probada 2 meses sin intervención; funciona perfecto. [DUEÑO]
+- Sábado y domingo el restaurante cierra y solo abre el bar: no se emite, es lo esperado. [DUEÑO]
+- Público entre semana: jugadores y familias que entran, compran en el mostrador y salen; otros comen dentro. Falta cifra de personas. [DUEÑO]
+- Reproducciones registradas desde 19/11: 4.163. [BD]
+- `screen_schedules` (lun-vie 18-00, fuente de las alertas) coincide. Los campos de horario de `screens` (lun-sáb 9-21) están desactualizados. [BD]
+- Las reproducciones prueban que el video se mostró, no cuánta gente lo vio.
+
+## 7. Playlist actual [BD]
+| Orden | Contenido | Segundos |
+|---|---|---|
+| 1 | Arena | 58 |
+| 2 | Biolink | 30 |
+| 3 | Flor de Baunilha | 25 |
+| 4 | Los Primos | 52 |
+| 5 | Bot La Visual MK | 41 |
+| 6 | Alas | 20 |
+| 7 | La Visual | 31 |
+
+- Vuelta completa: 257 s. Cada anuncio sale unas 14 veces por hora. [CALC]
+- Arena (58 s) y Los Primos (52 s): acuerdo especial con los dueños (50 s). Bot La Visual MK dura 41 s.
+- Los archivos de media no tienen cliente asignado.
+- La oferta de "hasta 2 o 4 pantallas" es el límite de cada plan, no una promesa de emisión actual en ese número. Aclararlo al vender: hoy hay 1. [DUEÑO]
+
+## 8. Leads del sitio [BD]
+- 3 registros (2 Alas Express, 1 SalonPro), ninguno marcado como contactado.
+
+## 9. Riesgos antes de vender
+1. Básico (R$200) con todo el Padrão (R$300) es un **gancho intencional** para captar clientes [DUEÑO]. [?] Definir qué pagan después de enero/27 quienes entren con la promoción.
+2. El sitio dice "telas LED" y "milhares de pessoas": [?] confirmar y poder demostrarlo.
+
+## 10. Pendiente de preguntar
+- IbiraFarma: plan, precio y fecha de inicio; recibir sus videos.
+- Estado de Flor de Baunilha y Biolink (¿pagan, canje, propios?).
+- Afluencia del Arena en cifras, por día y hora.
+- Costos mensuales.
+- Horas semanales disponibles para vender.
+
+## No revisado
+Código del sitio y del panel, funciones del servidor, seguridad, pagos dentro de Mercado Pago.
+
+## 11. Registro de visitas (nuevo, 28/11/2026)
+- Tabla `public.visitas_prospectos` en el mismo proyecto Supabase (`sdfwredxmyawvolxuifp`). Acceso solo para el usuario admin (RLS). [BD]
+- Campos: fecha_visita, negocio, rubro, contacto, telefono, direccion, instagram, canal (visita/whatsapp/llamada), hablo_con_dueno, estado (pendiente/contactado/interesado/negociando/cerrado/rechazado), que_dijo, objecion, plan_ofrecido, proximo_paso, fecha_seguimiento, notas. [BD]
+- Se carga desde un `index.html` aparte (repositorio separado, con login). Al empezar un chat: consultar esta tabla antes de aconsejar sobre prospectos. [DUEÑO]
+- Rubros y negocios sugeridos para la primera ronda (criterio del asesor, a validar en terreno): Home Construction, Academia Pulso, The Box Barbearia (vecino), 101 Ferragens, WJ Ferragens; luego Israel Cortes, uLip, Auto Mecânica, Corrêa Auto Center. [?]
