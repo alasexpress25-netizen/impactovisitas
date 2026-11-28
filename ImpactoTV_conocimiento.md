@@ -24,7 +24,7 @@
 
 Cifras anteriores (350/550/900 y 150/300) no coinciden con la base.
 
-## 3. Contrato de anunciantes (v1-2026-11) [BD]
+## 3. Contrato de anunciantes (vigente: v2-2026-11; v1 archivada) [BD]
 - Permanencia mínima: 3 meses. Multa: mensualidad por los meses que falten.
 - Cobro por Mercado Pago, vence el día 5.
 - Después de la permanencia: cancelación con 5 días de aviso.
@@ -127,3 +127,11 @@ Código del sitio y del panel, funciones del servidor, seguridad, pagos dentro d
 - El mapa deja Imbituba encendida y las otras ciudades en gris ("regiones que pretendemos atender"). [?] Confirmar si esa expansión es real o quitarlas.
 - "Nossa Rede Atual" ahora lista solo pantallas con `activa = true` desde Supabase. Se agregó WhatsApp (48) 99198-1937 en Contacto.
 - Pendiente: corregir publicidade.alastecno.com (no está en el zip); formulario-clientes.html tiene una meta description con "rede de telas… litoral".
+
+## 15. Cambios en planes y contrato (28/11/2026)
+- Planes en Supabase (`planes.descripcion`): "Até N telas" → "No máximo N telas na rede" (límite del plan, no promesa); Premium: "Até 4× mais exposição, conforme a rede cresce"; Padrão: "Mais exposição a cada nova tela (até 2)". "Vagas limitadas" se mantiene: regla interna de 1 Premium por pantalla, no se explica al cliente. [DUEÑO]
+- La página publicidade muestra el aviso: hoy hay 1 pantalla activa; el número de pantallas de cada plan es el límite. [DUEÑO]
+- **Contrato v2-2026-11 vigente** (la v1 quedó archivada; las aceptaciones guardan su propio texto): "telas LED/digitais" → "telas digitais"; nueva 2.3 (hoy 1 pantalla activa en la Arena Gatense; el número de pantallas del plan es el máximo); nueva 2.4 (exhibe lun-vie 18h-00h, sujeto a cambios con aviso); 8.1 remite a 2.4; nueva 8.4 (la comprobación es del registro de exhibiciones; sin garantía de personas alcanzadas, ventas o resultados). [DUEÑO]
+- El dueño hará revisar el contrato con un abogado. [DUEÑO]
+- [?] Qué pagan después de enero/27 quienes entren con la promoción del Básico: el contrato (3.3) solo dice que las promociones valen por el período descrito en el plan.
+- Videos: el de Instagram 9:16 (17 s, "comprovante de reprodução real", CTA "Comente TELA") está correcto. El video largo `impactotv.mp4` del zip (110 s) tiene frases viejas ("nova rede de publicidade digital", "milhares de pessoas", "watchdog", "máxima disponibilidade"): no usar. El video lavisualmk.mp4 (31 s) es de la agencia LaVisualMk e incluye "Rede própria em locais de alto fluxo" y "diagnóstico gratuito".
