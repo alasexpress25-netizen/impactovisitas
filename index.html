@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#e8590c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ImpactoTV">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>ImpactoTV · Visitas</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
@@ -35,6 +43,8 @@ button.sm{width:auto;padding:5px 12px;font-size:13px}
 #side button{text-align:left;background:transparent;color:var(--tx);border:0}
 #side button.on{background:var(--ac);color:#fff}
 #side .out{margin-top:auto;border:1px solid var(--bd)}
+#side #btnInstall{border:1px solid var(--ac);color:var(--ac);margin-top:auto}#side #btnInstall:not([hidden])+.out{margin-top:0}
+.bar{padding-top:max(8px,env(safe-area-inset-top))}
 #ov{position:fixed;inset:0;background:#0006;z-index:10}
 main{padding:12px;max-width:760px;margin:auto}
 @media(min-width:800px){#side{transform:none}#burger,#ov{display:none!important}main{margin-left:250px;max-width:none;margin-right:12px}.bar{padding-left:250px}main>section{max-width:760px}}
@@ -73,6 +83,7 @@ dialog::backdrop{background:#0008}
     <button data-v="home">🏠 Inicio</button>
     <button data-v="clientes">👥 Clientes</button>
     <button data-v="datos">📄 Datos para Claude</button>
+    <button id="btnInstall" hidden>📲 Instalar app</button>
     <button class="out" id="btnOut">Salir</button>
   </nav>
 
@@ -329,6 +340,18 @@ $('btnDown').onclick = () => {
   a.href = URL.createObjectURL(new Blob([$('md').value],{type:'text/markdown'}));
   a.download = 'ImpactoTV_visitas_'+hoy()+'.md'; a.click(); URL.revokeObjectURL(a.href);
 };
+
+/* PWA: service worker + instalación */
+if ('serviceWorker' in navigator){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+let instalar = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; $('btnInstall').hidden = false; });
+$('btnInstall').onclick = async () => {
+  if (!instalar) return;
+  instalar.prompt(); await instalar.userChoice; instalar = null; $('btnInstall').hidden = true;
+};
+window.addEventListener('appinstalled', () => { $('btnInstall').hidden = true; });
 
 /* sesión */
 function show(s){
