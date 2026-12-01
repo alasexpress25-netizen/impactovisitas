@@ -83,6 +83,7 @@ dialog::backdrop{background:#0008}
     <h2>ImpactoTV</h2>
     <button data-v="home">🏠 Inicio</button>
     <button data-v="clientes">👥 Clientes</button>
+    <button data-v="mensajes">✏️ Mensajes</button>
     <button data-v="datos">📄 Datos para Claude</button>
     <button id="btnInstall" hidden>📲 Instalar app</button>
     <button class="out" id="btnOut">Salir</button>
@@ -104,6 +105,19 @@ dialog::backdrop{background:#0008}
       </div>
       <small id="cCount" style="display:block;margin:-4px 0 8px;color:var(--mu,#8b949e)"></small>
       <div class="card"><div id="clist"></div></div>
+    </section>
+
+    <section id="v-mensajes" hidden>
+      <div class="card">
+        <label>Mensaje a editar</label>
+        <select id="mkey"><option value="primer">Primer contacto</option><option value="seg">Seguimiento</option><option value="oferta">Propuesta (depois do interesse)</option><option value="mat">Pedir material (cliente cerrado)</option><option value="contacto">Guardar mi contacto (en la visita)</option></select>
+        <label>Texto</label><textarea id="mtext" style="min-height:260px"></textarea>
+        <div id="mvars" style="margin-top:6px;font-size:12px;color:var(--mu)"></div>
+        <div class="row" style="margin-top:10px"><button id="mSave">Guardar</button><button class="sec" id="mReset">Restaurar original</button></div>
+        <div id="mmsg" class="msg"></div>
+        <label>Vista previa (con datos de ejemplo)</label>
+        <div id="mprev" style="white-space:pre-wrap;border:1px solid var(--bd);border-radius:8px;padding:9px;font-size:13px;color:var(--mu)"></div>
+      </div>
     </section>
 
     <section id="v-datos" hidden>
@@ -128,6 +142,8 @@ dialog::backdrop{background:#0008}
     <div><label>Teléfono</label><div style="display:flex;gap:6px"><input id="telefono" inputmode="tel" style="flex:1;min-width:0"><select id="tel_tipo" style="width:auto"><option value="">Auto</option><option value="whatsapp">WhatsApp</option><option value="fijo">Fijo</option></select></div></div>
     <div><label>Instagram</label><input id="instagram" placeholder="@usuario"></div>
   </div>
+  <label>Facebook</label><input id="facebook" placeholder="página o link">
+  <div class="acts" style="flex-wrap:wrap"><button class="sec sm" id="btnSIg" type="button">🔎 Instagram</button><button class="sec sm" id="btnSFb" type="button">🔎 Facebook</button><button class="sec sm" id="btnSTel" type="button">🔎 Por teléfono</button></div>
   <button class="wa sm" id="btnContacto" style="margin-top:8px">📲 Enviar mi contacto por WhatsApp</button>
   <label>Dirección</label><input id="direccion">
   <div class="row">
@@ -164,19 +180,20 @@ dialog::backdrop{background:#0008}
 <script>
 const sb = supabase.createClient('https://sdfwredxmyawvolxuifp.supabase.co','sb_publishable_D4UuH4ue_5dG1rQ3Qr_DBg_kKoEhMK0');
 const $ = id => document.getElementById(id);
-const FIELDS = ['negocio','rubro','contacto','telefono','tel_tipo','instagram','direccion','fecha_visita','canal','estado','plan_ofrecido','que_dijo','objecion','proximo_paso','fecha_seguimiento','notas'];
+const FIELDS = ['negocio','rubro','contacto','telefono','tel_tipo','instagram','facebook','direccion','fecha_visita','canal','estado','plan_ofrecido','que_dijo','objecion','proximo_paso','fecha_seguimiento','notas'];
 const ESTADOS = ['pendiente','contactado','interesado','negociando','cerrado','rechazado'];
-const TITLES = {home:'Inicio',clientes:'Clientes',datos:'Datos para Claude'};
+const TITLES = {home:'Inicio',clientes:'Clientes',mensajes:'Mensajes',datos:'Datos para Claude'};
 let rows = [], editId = null, filtro = 'pendiente', fCiudad = 'todas', fServ = 'todos';
 const hoy = () => new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'});
 
 /* navegación */
 function go(v){
-  ['home','clientes','datos'].forEach(k => $('v-'+k).hidden = k !== v);
+  ['home','clientes','mensajes','datos'].forEach(k => $('v-'+k).hidden = k !== v);
   document.querySelectorAll('#side [data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   $('title').textContent = TITLES[v];
   menu(false);
   if (v === 'datos') buildMd();
+  if (v === 'mensajes') mLoad();
   if (location.hash !== '#'+v) history.replaceState(null,'','#'+v);
 }
 function menu(o){ $('side').classList.toggle('open',o); $('ov').hidden = !o; }
@@ -296,15 +313,21 @@ function waBtn(r){
   return b;
 }
 const hi = r => 'Oi' + (r.contacto ? ', '+r.contacto.split(' ')[0] : '') + ', tudo bem?';
-const TPL = {
-  primer: r => hi(r)+' Aqui é o Federico, da Impacto TV 😊\n\nUma pergunta: você já investiu em anúncio no Instagram e sentiu que pouca gente do bairro viu? Acontece muito. O pessoal rola o dedo e passa direto.\n\nEu montei algo diferente aqui em Arroio: uma TV dentro do restaurante da Arena Gatense, onde jogadores e famílias passam à noite. O anúncio do '+r.negocio+' roda ali, em vídeo, para quem já está no bairro. Ninguém rola o dedo pra pular. E o vídeo, eu mesmo faço.\n\nDá uma olhada como funciona: impactotv.alastecno.com\n\nSe fizer sentido, me chama aqui.',
-  oferta: r => hi(r)+' Que bom que você curtiu! Funciona assim:\n\n• Plano Padrão: R$ 300/mês, e até fevereiro está por R$ 200/mês\n• Anúncio em vídeo de 15 a 30 segundos, que eu produzo com o seu material\n• Você aprova antes de ir para a tela e recebe o comprovante online\n• Contrato mínimo de 3 meses\n\nPosso te mandar um exemplo de como ficaria o anúncio do '+r.negocio+'?',
-  seg: r => hi(r)+' Aqui é o Federico, da Impacto TV. Passando para saber se você conseguiu pensar na proposta de anunciar na tela da Arena Gatense.\n\nSe quiser, te mando um exemplo de como ficaria o anúncio do '+r.negocio+'. Qualquer dúvida, é só falar!',
-  contacto: r => hi(r)+' Aqui é o Federico, da Impacto TV. Foi um prazer conversar com você!\n\nSalva meu contato por aqui, assim fica fácil a gente se falar: +55 48 99198-1937.\n\nQualquer dúvida sobre a tela de publicidade na Arena Gatense, é só me chamar. 😊',
-  mat: r => hi(r)+' Para criar o anúncio do '+r.negocio+', pode me mandar:\n\n• Os vídeos e fotos que quiser usar\n• O logo\n• A principal promoção ou serviço que quer destacar\n• Endereço, WhatsApp e horário que devem aparecer\n\nAssim que receber, preparo o vídeo e te mando para aprovar antes de ir para a tela. 😊'
+const DEF = {
+ "primer": "{saludo} Aqui é o Federico, da Impacto TV 😊\n\nUma pergunta: você já investiu em anúncio no Instagram e sentiu que pouca gente do bairro viu? Acontece muito. O pessoal rola o dedo e passa direto.\n\nEu montei algo diferente aqui em Arroio: uma TV dentro do restaurante da Arena Gatense, onde jogadores e famílias passam à noite. O anúncio do {negocio} roda ali, em vídeo, para quem já está no bairro. Ninguém rola o dedo pra pular. E o vídeo, eu mesmo faço.\n\nDá uma olhada como funciona: impactotv.alastecno.com\n\nSe fizer sentido, me chama aqui.",
+ "oferta": "{saludo} Que bom que você curtiu! Funciona assim:\n\n• Plano Padrão: R$ 300/mês, e até fevereiro está por R$ 200/mês\n• Anúncio em vídeo de 15 a 30 segundos, que eu produzo com o seu material\n• Você aprova antes de ir para a tela e recebe o comprovante online\n• Contrato mínimo de 3 meses\n\nPosso te mandar um exemplo de como ficaria o anúncio do {negocio}?",
+ "seg": "{saludo} Meu nome é Federico, da Impacto TV. Estou entrando em contato para saber se você conseguiu avaliar a proposta de anunciar na tela da Arena Gatense.\n\nAproveite a promoção por tempo limitado, válida até fevereiro/27: por apenas R$ 200/mês, o seu anúncio passa mais de 60 vezes por noite, de segunda a sexta. E, diferente das redes sociais, ele não pode ser pulado nem rolado: é exibido do início ao fim.\n\nExperimente esta nova forma de anunciar, seja um dos primeiros a confiar e faça o seu negócio crescer e ser conhecido por mais pessoas. O contrato tem permanência mínima de 3 meses.\n\nGaranta a promoção: publicidade.alastecno.com\nConheça a Impacto TV: impactotv.alastecno.com",
+ "contacto": "{saludo} Aqui é o Federico, da Impacto TV. Foi um prazer conversar com você!\n\nSalva meu contato por aqui, assim fica fácil a gente se falar: +55 48 99198-1937.\n\nQualquer dúvida sobre a tela de publicidade na Arena Gatense, é só me chamar. 😊",
+ "mat": "{saludo} Para criar o anúncio do {negocio}, pode me mandar:\n\n• Os vídeos e fotos que quiser usar\n• O logo\n• A principal promoção ou serviço que quer destacar\n• Endereço, WhatsApp e horário que devem aparecer\n\nAssim que receber, preparo o vídeo e te mando para aprovar antes de ir para a tela. 😊"
 };
+let OVR = {};
+const VARS = r => ({saludo:hi(r), negocio:r.negocio||'', contacto:r.contacto||''});
+const VNAMES = ["saludo", "negocio", "contacto"];
+const rend = (t,r) => { const v = VARS(r); return t.replace(/\{(\w+)\}/g,(m,k) => k in v ? v[k] : m); };
+const tplTxt = (k,r) => rend(OVR[k] ?? DEF[k], r);
+async function loadTpl(){ const {data} = await sb.from('plantillas_whatsapp').select('clave,texto'); OVR = Object.fromEntries((data||[]).map(x => [x.clave,x.texto])); }
 let waRow = null, waNum = null;
-function fillWa(){ $('watext').value = TPL[$('watpl').value](waRow); }
+function fillWa(){ $('watext').value = tplTxt($('watpl').value, waRow); }
 function openWa(r,num,tpl){
   waRow = r; waNum = num;
   $('watitle').textContent = 'WhatsApp · '+r.negocio;
@@ -322,6 +345,41 @@ $('waGo').onclick = async () => {
   }
 };
 
+/* editor de mensajes */
+const SAMPLE = {negocio:'Negocio Ejemplo', contacto:'Maria Silva', servicio_ofrecido:''};
+const VHELP = {"saludo": "Saludo con el nombre del contacto. Ej: \"Oi, Maria, tudo bem?\" (sin nombre: \"Oi, tudo bem?\")", "negocio": "Nombre del negocio del cliente", "contacto": "Nombre completo del contacto (dueño)", "sitio": "Tu sitio web (lavisualmk.alastecno.com)", "tel": "Tu teléfono de contacto (+55 48 99118-0841)", "pregunta": "Pregunta inicial que cambia según el servicio ofrecido al cliente", "solucion": "Explicación del servicio que cambia según el servicio ofrecido al cliente"};
+(() => { const el = $('mvars'); const t = document.createElement('div'); t.textContent = 'Variables (toca una para insertarla; se reemplazan al enviar):'; el.appendChild(t);
+  VNAMES.forEach(v => { const d = document.createElement('div'); d.style.margin = '4px 0';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'sec sm'; b.textContent = '{'+v+'}';
+    b.onclick = () => { const ta = $('mtext'), a = ta.selectionStart, e = ta.selectionEnd; ta.setRangeText('{'+v+'}', a, e, 'end'); ta.focus(); mPrev(); };
+    const x = document.createElement('span'); x.textContent = ' '+VHELP[v]; d.append(b,x); el.appendChild(d); }); })();
+function mPrev(){ $('mprev').textContent = rend($('mtext').value, SAMPLE); }
+function mLoad(){
+  const k = $('mkey').value;
+  $('mtext').value = OVR[k] ?? DEF[k];
+  $('mmsg').textContent = OVR[k] !== undefined ? 'Versión editada por ti.' : 'Versión original.'; $('mmsg').className = 'msg';
+  mPrev();
+}
+$('mkey').onchange = mLoad;
+$('mtext').oninput = mPrev;
+$('mSave').onclick = async () => {
+  const k = $('mkey').value, t = $('mtext').value.trim();
+  if (!t){ $('mmsg').textContent = 'El mensaje no puede quedar vacío (usa Restaurar original).'; $('mmsg').className = 'msg er'; return; }
+  const bad = [...t.matchAll(/\{(\w+)\}/g)].map(x => x[1]).filter(x => !VNAMES.includes(x));
+  const {error} = await sb.from('plantillas_whatsapp').upsert({clave:k, texto:t, updated_at:new Date().toISOString()});
+  if (error){ $('mmsg').textContent = error.message; $('mmsg').className = 'msg er'; return; }
+  OVR[k] = t;
+  $('mmsg').textContent = bad.length ? 'Guardado, pero {'+bad.join('}, {')+'} no existe y saldrá tal cual.' : 'Guardado.';
+  $('mmsg').className = 'msg ' + (bad.length ? 'er' : 'ok');
+};
+$('mReset').onclick = async () => {
+  const k = $('mkey').value;
+  if (!confirm('¿Volver al texto original de este mensaje?')) return;
+  const {error} = await sb.from('plantillas_whatsapp').delete().eq('clave',k);
+  if (error){ $('mmsg').textContent = error.message; $('mmsg').className = 'msg er'; return; }
+  delete OVR[k]; mLoad(); $('mmsg').textContent = 'Restaurado al original.'; $('mmsg').className = 'msg ok';
+};
+
 /* formulario (popup) */
 function openForm(r){
   editId = r ? r.id : null;
@@ -337,6 +395,17 @@ $('btnContacto').onclick = () => {
   if (!n || !n.mobile){ $('fmsg').textContent = 'Escribe un celular válido en Teléfono (con DDD) y marca el tipo WhatsApp.'; $('fmsg').className = 'msg er'; return; }
   $('fmsg').textContent = '';
   openWa({negocio:$('negocio').value.trim() || 'seu negócio', contacto:$('contacto').value.trim(), estado:'nuevo'}, n.num, 'contacto');
+};
+function gsearch(q){ window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener'); }
+const sTxt = () => ($('negocio').value.trim()+' '+($('ciudad') ? $('ciudad').value.trim() : 'Imbituba')).trim();
+$('btnSIg').onclick = () => { if (!$('negocio').value.trim()){ $('fmsg').textContent='Escribe el nombre del negocio.'; $('fmsg').className='msg er'; return; } $('fmsg').textContent=''; gsearch('site:instagram.com '+sTxt()); };
+$('btnSFb').onclick = () => { if (!$('negocio').value.trim()){ $('fmsg').textContent='Escribe el nombre del negocio.'; $('fmsg').className='msg er'; return; } $('fmsg').textContent=''; gsearch('site:facebook.com '+sTxt()); };
+$('btnSTel').onclick = () => {
+  const n = phone($('telefono').value.trim());
+  if (!n){ $('fmsg').textContent = 'Escribe un teléfono válido (con DDD).'; $('fmsg').className = 'msg er'; return; }
+  $('fmsg').textContent = '';
+  const d = n.num.slice(2), ddd = d.slice(0,2), r = d.slice(2), f = r.slice(0,-4)+'-'+r.slice(-4);
+  gsearch('"'+d+'" OR "('+ddd+') '+f+'" OR "'+ddd+' '+f+'" OR "'+n.num+'"');
 };
 $('btnAdd').onclick = () => openForm(null);
 $('btnCancel').onclick = () => $('dlg').close();
@@ -372,7 +441,7 @@ function buildMd(){
   const f = (k,v) => v!==null && v!=='' && v!==undefined ? '- '+k+': '+v : null;
   rows.slice().sort((a,b) => (b.fecha_visita||'').localeCompare(a.fecha_visita||'')).forEach(r => {
     L.push('','### '+r.negocio+' — '+r.estado);
-    [f('Fecha',r.fecha_visita),f('Canal',r.canal),f('Rubro',r.rubro),f('Contacto',r.contacto),f('Teléfono',r.telefono),f('Tipo de teléfono',r.tel_tipo),f('Instagram',r.instagram),f('Dirección',r.direccion),
+    [f('Fecha',r.fecha_visita),f('Canal',r.canal),f('Rubro',r.rubro),f('Contacto',r.contacto),f('Teléfono',r.telefono),f('Tipo de teléfono',r.tel_tipo),f('Instagram',r.instagram),f('Facebook',r.facebook),f('Dirección',r.direccion),
      '- Habló con el dueño: '+(r.hablo_con_dueno?'sí':'no'),f('Plan ofrecido',r.plan_ofrecido),f('Qué dijo',r.que_dijo),f('Objeción',r.objecion),
      f('Próximo paso',r.proximo_paso),f('Seguimiento',r.fecha_seguimiento),f('Notas',r.notas)].filter(Boolean).forEach(x => L.push(x));
   });
@@ -403,7 +472,7 @@ window.addEventListener('appinstalled', () => { $('btnInstall').hidden = true; }
 /* sesión */
 function show(s){
   $('login').hidden = !!s; $('app').hidden = !s;
-  if (s){ load(); const v = location.hash.slice(1); go(TITLES[v] ? v : 'home'); }
+  if (s){ loadTpl().catch(()=>{}); load(); const v = location.hash.slice(1); go(TITLES[v] ? v : 'home'); }
 }
 $('btnLogin').onclick = async () => {
   const {error} = await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
