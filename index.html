@@ -315,14 +315,27 @@ function waBtn(r){
 const hi = r => 'Oi' + (r.contacto ? ', '+r.contacto.split(' ')[0] : '') + ', tudo bem?';
 const DEF = {
  "primer": "{saludo} Aqui é o Federico, da Impacto TV 😊\n\nUma pergunta: você já investiu em anúncio no Instagram e sentiu que pouca gente do bairro viu? Acontece muito. O pessoal rola o dedo e passa direto.\n\nEu montei algo diferente aqui em Arroio: uma TV dentro do restaurante da Arena Gatense, onde jogadores e famílias passam à noite. O anúncio do {negocio} roda ali, em vídeo, para quem já está no bairro. Ninguém rola o dedo pra pular. E o vídeo, eu mesmo faço.\n\nDá uma olhada como funciona: impactotv.alastecno.com\n\nSe fizer sentido, me chama aqui.",
- "oferta": "{saludo} Que bom que você curtiu! Funciona assim:\n\n• Plano Padrão: R$ 300/mês, e até fevereiro está por R$ 200/mês\n• Anúncio em vídeo de 15 a 30 segundos, que eu produzo com o seu material\n• Você aprova antes de ir para a tela e recebe o comprovante online\n• Contrato mínimo de 3 meses\n\nPosso te mandar um exemplo de como ficaria o anúncio do {negocio}?",
- "seg": "{saludo} Meu nome é Federico, da Impacto TV. Estou entrando em contato para saber se você conseguiu avaliar a proposta de anunciar na tela da Arena Gatense.\n\nAproveite a promoção por tempo limitado, válida até fevereiro/27: por apenas R$ 200/mês, o seu anúncio passa mais de 60 vezes por noite, de segunda a sexta. E, diferente das redes sociais, ele não pode ser pulado nem rolado: é exibido do início ao fim.\n\nExperimente esta nova forma de anunciar, seja um dos primeiros a confiar e faça o seu negócio crescer e ser conhecido por mais pessoas. O contrato tem permanência mínima de 3 meses.\n\nGaranta a promoção: publicidade.alastecno.com\nConheça a Impacto TV: impactotv.alastecno.com",
+ "oferta": "{saludo} Que bom que você curtiu! Funciona assim:\n\n• Plano {padrao_nombre}: {padrao_precio}/mês, e até fevereiro está por {promo_precio}/mês\n• Anúncio em vídeo de 15 a 30 segundos, que eu produzo com o seu material\n• Você aprova antes de ir para a tela e recebe o comprovante online\n• Contrato mínimo de 3 meses\n\nPosso te mandar um exemplo de como ficaria o anúncio do {negocio}?",
+ "seg": "{saludo} Meu nome é Federico, da Impacto TV. Estou entrando em contato para saber se você conseguiu avaliar a proposta de anunciar na tela da Arena Gatense.\n\nAproveite a promoção por tempo limitado, válida até fevereiro/27: por apenas {promo_precio}/mês, o seu anúncio passa mais de 60 vezes por noite, de segunda a sexta. E, diferente das redes sociais, ele não pode ser pulado nem rolado: é exibido do início ao fim.\n\nExperimente esta nova forma de anunciar, seja um dos primeiros a confiar e faça o seu negócio crescer e ser conhecido por mais pessoas. O contrato tem permanência mínima de 3 meses.\n\nGaranta a promoção: publicidade.alastecno.com\nConheça a Impacto TV: impactotv.alastecno.com",
  "contacto": "{saludo} Aqui é o Federico, da Impacto TV. Foi um prazer conversar com você!\n\nSalva meu contato por aqui, assim fica fácil a gente se falar: +55 48 99198-1937.\n\nQualquer dúvida sobre a tela de publicidade na Arena Gatense, é só me chamar. 😊",
  "mat": "{saludo} Para criar o anúncio do {negocio}, pode me mandar:\n\n• Os vídeos e fotos que quiser usar\n• O logo\n• A principal promoção ou serviço que quer destacar\n• Endereço, WhatsApp e horário que devem aparecer\n\nAssim que receber, preparo o vídeo e te mando para aprovar antes de ir para a tela. 😊"
 };
 let OVR = {};
-const VARS = r => ({saludo:hi(r), negocio:r.negocio||'', contacto:r.contacto||''});
-const VNAMES = ["saludo", "negocio", "contacto"];
+let PL = {};
+const PLAN_COD = {promo:'basico', padrao:'padrao', premium:'premium'};
+const brl = n => 'R$ ' + Number(n).toFixed(2).replace(/\.00$/,'').replace('.',',');
+async function loadPlanes(){
+  const {data} = await sb.from('planes').select('codigo,nombre,precio_brl,descripcion,mp_checkout_url').eq('activo',true);
+  const o = {};
+  (data||[]).forEach(p => { const k = Object.keys(PLAN_COD).find(a => PLAN_COD[a]===p.codigo); if (!k) return;
+    o[k+'_nombre'] = p.nombre; o[k+'_precio'] = brl(p.precio_brl);
+    o[k+'_incluye'] = (p.descripcion||'').split(' · ').map(x => x.trim()).filter(Boolean).map(x => '• '+x).join('\n');
+    o[k+'_link'] = p.mp_checkout_url || ''; });
+  PL = o;
+}
+const VARS = r => ({...PL, saludo:hi(r), negocio:r.negocio||'', contacto:r.contacto||''});
+Object.assign(VHELP_EXTRA = {}, {"promo_nombre": "Nombre del plan promocional vigente (desde Supabase)", "promo_precio": "Precio mensual del plan promocional vigente, ej: R$ 300", "promo_incluye": "Lista con lo que incluye el plan promocional vigente, un ítem por línea con •", "promo_link": "Link de pago (Mercado Pago) del plan promocional vigente", "padrao_nombre": "Nombre del plan Padrão (desde Supabase)", "padrao_precio": "Precio mensual del plan Padrão, ej: R$ 300", "padrao_incluye": "Lista con lo que incluye el plan Padrão, un ítem por línea con •", "padrao_link": "Link de pago (Mercado Pago) del plan Padrão", "premium_nombre": "Nombre del plan Premium (desde Supabase)", "premium_precio": "Precio mensual del plan Premium, ej: R$ 300", "premium_incluye": "Lista con lo que incluye el plan Premium, un ítem por línea con •", "premium_link": "Link de pago (Mercado Pago) del plan Premium"});
+const VNAMES = ["saludo", "negocio", "contacto", "promo_nombre", "promo_precio", "promo_incluye", "promo_link", "padrao_nombre", "padrao_precio", "padrao_incluye", "padrao_link", "premium_nombre", "premium_precio", "premium_incluye", "premium_link"];
 const rend = (t,r) => { const v = VARS(r); return t.replace(/\{(\w+)\}/g,(m,k) => k in v ? v[k] : m); };
 const tplTxt = (k,r) => rend(OVR[k] ?? DEF[k], r);
 async function loadTpl(){ const {data} = await sb.from('plantillas_whatsapp').select('clave,texto'); OVR = Object.fromEntries((data||[]).map(x => [x.clave,x.texto])); }
@@ -347,7 +360,7 @@ $('waGo').onclick = async () => {
 
 /* editor de mensajes */
 const SAMPLE = {negocio:'Negocio Ejemplo', contacto:'Maria Silva', servicio_ofrecido:''};
-const VHELP = {"saludo": "Saludo con el nombre del contacto. Ej: \"Oi, Maria, tudo bem?\" (sin nombre: \"Oi, tudo bem?\")", "negocio": "Nombre del negocio del cliente", "contacto": "Nombre completo del contacto (dueño)", "sitio": "Tu sitio web (lavisualmk.alastecno.com)", "tel": "Tu teléfono de contacto (+55 48 99118-0841)", "pregunta": "Pregunta inicial que cambia según el servicio ofrecido al cliente", "solucion": "Explicación del servicio que cambia según el servicio ofrecido al cliente"};
+const VHELP = {...VHELP_EXTRA, "saludo": "Saludo con el nombre del contacto. Ej: \"Oi, Maria, tudo bem?\" (sin nombre: \"Oi, tudo bem?\")", "negocio": "Nombre del negocio del cliente", "contacto": "Nombre completo del contacto (dueño)", "sitio": "Tu sitio web (lavisualmk.alastecno.com)", "tel": "Tu teléfono de contacto (+55 48 99118-0841)", "pregunta": "Pregunta inicial que cambia según el servicio ofrecido al cliente", "solucion": "Explicación del servicio que cambia según el servicio ofrecido al cliente"};
 (() => { const el = $('mvars'); const t = document.createElement('div'); t.textContent = 'Variables (toca una para insertarla; se reemplazan al enviar):'; el.appendChild(t);
   VNAMES.forEach(v => { const d = document.createElement('div'); d.style.margin = '4px 0';
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sec sm'; b.textContent = '{'+v+'}';
@@ -472,7 +485,7 @@ window.addEventListener('appinstalled', () => { $('btnInstall').hidden = true; }
 /* sesión */
 function show(s){
   $('login').hidden = !!s; $('app').hidden = !s;
-  if (s){ loadTpl().catch(()=>{}); load(); const v = location.hash.slice(1); go(TITLES[v] ? v : 'home'); }
+  if (s){ loadTpl().catch(()=>{}); loadPlanes().then(() => { if (!$('v-mensajes').hidden) mPrev(); }).catch(()=>{}); load(); const v = location.hash.slice(1); go(TITLES[v] ? v : 'home'); }
 }
 $('btnLogin').onclick = async () => {
   const {error} = await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
